@@ -3,6 +3,7 @@
 [![System Revision](https://img.shields.io/badge/SYS--REV-2.0.0--WEBGL2-10B981?style=flat-square&labelColor=050508)](https://github.com/4jeeh/satlab)
 [![Heritage Kernel](https://img.shields.io/badge/HERITAGE-OPENGL%2FGLUT%20C%2B%2B-F59E0B?style=flat-square&labelColor=050508)](./legacy/opengl-cpp/main.cpp)
 [![Live Mission Control](https://img.shields.io/badge/DEPLOYMENT-GITHUB%20PAGES-F8FAFC?style=flat-square&labelColor=050508)](https://4jeeh.github.io/satlab/)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-10B981?style=flat-square&labelColor=050508)](./LICENSE)
 
 > **TECHNICAL DATASHEET // DOCUMENT ID: JPL-SATLAB-2026-REV2**  
 > **Live Telemetry Terminal (GitHub Pages):** [https://4jeeh.github.io/satlab/](https://4jeeh.github.io/satlab/)  
@@ -96,9 +97,15 @@ satlab/
 ├── index.html                        # Aerospace HUD layout & corner telemetry DOM
 ├── package.json                      # Vite + Three.js dependencies & build scripts
 ├── vite.config.js                    # Relative base path config for GitHub Pages
+├── LICENSE                           # MIT Open Source License
+├── CHANGELOG.md                      # Revision history (v1.0 C++ GLUT -> v2.0 WebGL2)
+├── CONTRIBUTING.md                   # Engineering & Anti-AI-Slop design guidelines
+├── SECURITY.md                       # Security policy & vulnerability reporting
+├── CODE_OF_CONDUCT.md                # Contributor Covenant Code of Conduct
 ├── legacy/
 │   └── opengl-cpp/
-│       └── main.cpp                  # Preserved original C++ OpenGL/GLUT source code
+│       ├── main.cpp                  # Preserved original C++ OpenGL/GLUT source code
+│       └── README.md                 # Legacy C++ GLUT compilation & freeglut.dll guide
 └── src/
     ├── main.js                       # 60 FPS WebGL2 render loop, OrbitControls & HUD sync
     ├── styles/
@@ -135,3 +142,12 @@ npm run build
 - **`INCLINATION ANGLE (i)`:** Tilt orbital plane in real time (`-90.0°` retrograde to `+90.0°` polar)
 - **`ORBITAL RADIUS (r)`:** Adjust semi-major axis (`1.35 R⊕` LEO to `3.20 R⊕` MEO) with live Keplerian velocity & period recalculation
 - **`SPACEBAR`:** Hold / Resume orbital propagation
+
+---
+
+## 6.0 LICENSE & GOVERNANCE
+
+- **License:** Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for full legal text.
+- **Changelog:** See [`CHANGELOG.md`](./CHANGELOG.md) for the architectural evolution from `v1.0.0` (`C++ GLUT`) to `v2.0.0` (`WebGL2`).
+- **Contributing & Security:** See [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`SECURITY.md`](./SECURITY.md), and [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
+
