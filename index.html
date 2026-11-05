@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATLAB // Orbital Telemetry &amp; 3D WebGL Mission Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/telemetry.css" />
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <div id="viewport-container" aria-label="3D Orbital Simulation Viewport">
+    <canvas id="satlab-canvas"></canvas>
+
+    <!-- Subtle Tactical Reticle Overlay -->
+    <div class="viewport-reticle" aria-hidden="true">
+      <div class="reticle-corner tl"></div>
+      <div class="reticle-corner tr"></div>
+      <div class="reticle-corner bl"></div>
+      <div class="reticle-corner br"></div>
+      <div class="reticle-center-cross"></div>
+    </div>
+  </div>
+
+  <!-- HUD LAYER: Precision Corner Telemetry Grids -->
+  <div id="hud-overlay">
+
+    <!-- TOP-LEFT: Mission Identification & Primary Telemetry Grid -->
+    <section class="hud-panel hud-top-left" aria-label="Primary Orbital Telemetry">
+      <header class="panel-header">
+        <div class="header-left">
+          <span class="status-led nominal" id="status-led"></span>
+          <span class="mission-id">SATLAB // TELEMETRY-HUD</span>
+        </div>
+        <span class="panel-tag">NORAD-ID: 99042-A</span>
+      </header>
+
+      <div class="sub-banner">
+        <span>VEHICLE: <strong>SATLAB-01 (LEO/MEO BUS)</strong></span>
+        <span class="sep">|</span>
+        <span>FRAME: <strong>J2000 ECI</strong></span>
+      </div>
+
+      <!-- 4 Core Telemetry Metrics requested: Altitude, Orbital Velocity, Inclination, Period -->
+      <div class="telemetry-grid-4">
+        <div class="metric-cell" data-metric="altitude">
+          <div class="metric-label-row">
+            <span class="metric-code">ALT // MEAN MSL</span>
+            <span class="metric-status phosphor">NOMINAL</span>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value" id="val-altitude">6,371.0</span>
+            <span class="metric-unit">km</span>
+          </div>
+          <div class="metric-sub" id="sub-altitude">R = 2.00 R⊕ (GLUT EQUIV)</div>
+        </div>
+
+        <div class="metric-cell" data-metric="velocity">
+          <div class="metric-label-row">
+            <span class="metric-code">VEL // ORBITAL</span>
+            <span class="metric-status phosphor">KEPLER</span>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value phosphor-text" id="val-velocity">5.590</span>
+            <span class="metric-unit">km/s</span>
+          </div>
+          <div class="metric-sub" id="sub-velocity">ω = 1.00× SIM RATE</div>
+        </div>
+
+        <div class="metric-cell" data-metric="inclination">
+          <div class="metric-label-row">
+            <span class="metric-code">INC // EQ PLANE</span>
+            <span class="metric-status amber">VECTOR</span>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value amber-text" id="val-inclination">28.50</span>
+            <span class="metric-unit">deg</span>
+          </div>
+          <div class="metric-sub" id="sub-inclination">PROGRADE ORBIT</div>
+        </div>
+
+        <div class="metric-cell" data-metric="period">
+          <div class="metric-label-row">
+            <span class="metric-code">PER // ORBITAL</span>
+            <span class="metric-status">T = 2π√(r³/μ)</span>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value" id="val-period">238.5</span>
+            <span class="metric-unit">min</span>
+          </div>
+          <div class="metric-sub" id="sub-period">3.98 HRS / REV</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP-RIGHT: ECI State Vectors, Anomaly & Render Diagnostics -->
+    <section class="hud-panel hud-top-right" aria-label="ECI State Vectors and Render Diagnostics">
+      <header class="panel-header">
+        <div class="header-left">
+          <span class="panel-title">STATE VECTORS &amp; ENGINE LOOP</span>
+        </div>
+        <span class="panel-tag phosphor-text" id="val-fps">60.0 FPS // 16.6 ms</span>
+      </header>
+
+      <div class="state-vector-table">
+        <div class="vector-row">
+          <span class="v-key">MET // CLOCK</span>
+          <span class="v-val" id="val-met">T+ 00:00:00.00</span>
+        </div>
+        <div class="vector-row">
+          <span class="v-key">TRUE ANOMALY (ν)</span>
+          <span class="v-val phosphor-text" id="val-anomaly">000.00°</span>
+        </div>
+        <div class="vector-row">
+          <span class="v-key">ECI POS [X,Y,Z]</span>
+          <span class="v-val" id="val-eci-pos">+2.000, +0.000, +0.000 R⊕</span>
+        </div>
+        <div class="vector-row">
+          <span class="v-key">SUB-SAT LAT/LON</span>
+          <span class="v-val amber-text" id="val-latlon">+00.00° N, +000.00° E</span>
+        </div>
+        <div class="vector-row">
+          <span class="v-key">SOLAR ARRAY PWR</span>
+          <span class="v-val phosphor-text" id="val-solar-pwr">4.82 kW // SUN-LOCKED</span>
+        </div>
+        <div class="vector-row">
+          <span class="v-key">RENDER PIPELINE</span>
+          <span class="v-val" id="val-pipeline">WEBGL2 // DEFAULT PBR</span>
+        </div>
+      </div>
+
+      <div class="oscilloscope-wrap">
+        <div class="osc-header">
+          <span>FRAME PACING TELEMETRY (60 HZ TARGET)</span>
+          <span id="val-frametime-Status">LOCKED</span>
+        </div>
+        <canvas id="fps-graph" width="280" height="32"></canvas>
+      </div>
+    </section>
+
+    <!-- BOTTOM-LEFT: Ground Track Radar & Legacy OpenGL Heritage Bridge -->
+    <section class="hud-panel hud-bottom-left" aria-label="Ground Track and Heritage Telemetry">
+      <header class="panel-header">
+        <div class="header-left">
+          <span class="panel-title">GROUND TRACK &amp; GLUT HERITAGE</span>
+        </div>
+        <span class="panel-tag">C++ TO WEBGL2</span>
+      </header>
+
+      <div class="ground-track-container">
+        <canvas id="ground-track-canvas" width="280" height="110"></canvas>
+        <div class="gt-legend">
+          <span><i class="dot phosphor"></i> SATLAB-01 NADIR</span>
+          <span><i class="dot amber"></i> ORBIT GROUND WAVE</span>
+        </div>
+      </div>
+
+      <div class="heritage-readout">
+        <div class="heritage-line">
+          <span class="h-label">GLUT MATRIX EQUIV</span>
+          <code class="h-code" id="val-glut-matrix">glRotatef(0.0°, 0, 0, 1) · glTranslatef(2.00, 0, 0)</code>
+        </div>
+        <div class="heritage-line">
+          <span class="h-label">CAMERA CONTROL</span>
+          <span class="h-hint">LMB: 360° ORBIT &bull; RMB: PAN &bull; SCROLL: ZOOM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM-RIGHT: Mission Control Interactive Panel -->
+    <section class="hud-panel hud-bottom-right" aria-label="Mission Control Panel">
+      <header class="panel-header">
+        <div class="header-left">
+          <span class="panel-title">COMMAND // ORBITAL CONTROLS</span>
+        </div>
+        <span class="panel-tag amber-text" id="sim-state-badge">PROPAGATING</span>
+      </header>
+
+      <!-- Visualization Mode Switcher: Default PBR vs Tactical Wireframe -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label>VISUALIZATION MODE</label>
+          <span class="control-readout" id="readout-mode">PBR SHADED</span>
+        </div>
+        <div class="segmented-toggle" role="group" aria-label="Visualization Mode">
+          <button type="button" class="seg-btn active" id="btn-mode-pbr" data-mode="pbr">
+            <span class="seg-idx">01</span> DEFAULT PBR
+          </button>
+          <button type="button" class="seg-btn" id="btn-mode-wireframe" data-mode="wireframe">
+            <span class="seg-idx">02</span> TACTICAL WIREFRAME
+          </button>
+        </div>
+      </div>
+
+      <!-- Orbit Speed Slider -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="slider-speed">ORBIT SPEED (ω MULTIPLIER)</label>
+          <span class="control-readout phosphor-text" id="readout-speed">1.00×</span>
+        </div>
+        <input
+          type="range"
+          id="slider-speed"
+          min="0"
+          max="5"
+          step="0.05"
+          value="1.0"
+          aria-label="Orbit Speed"
+        />
+        <div class="slider-ticks">
+          <span>0.0× (HOLD)</span>
+          <span>1.0× (GLUT)</span>
+          <span>2.5×</span>
+          <span>5.0× MAX</span>
+        </div>
+      </div>
+
+      <!-- Inclination Angle Slider -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="slider-inclination">INCLINATION ANGLE (i)</label>
+          <span class="control-readout amber-text" id="readout-inclination">28.5°</span>
+        </div>
+        <input
+          type="range"
+          id="slider-inclination"
+          min="-90"
+          max="90"
+          step="0.5"
+          value="28.5"
+          aria-label="Inclination Angle"
+        />
+        <div class="slider-ticks">
+          <span>-90° RETRO</span>
+          <span>0° EQ</span>
+          <span>28.5° KSC</span>
+          <span>+90° POLAR</span>
+        </div>
+      </div>
+
+      <!-- Orbit Altitude / Radius Slider -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="slider-radius">ORBITAL RADIUS (SEMI-MAJOR AXIS)</label>
+          <span class="control-readout" id="readout-radius">2.00 R⊕</span>
+        </div>
+        <input
+          type="range"
+          id="slider-radius"
+          min="1.35"
+          max="3.20"
+          step="0.05"
+          value="2.00"
+          aria-label="Orbital Radius"
+        />
+        <div class="slider-ticks">
+          <span>1.35 R⊕ (LEO)</span>
+          <span>2.00 R⊕ (STD)</span>
+          <span>3.20 R⊕ (MEO)</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-button-row">
+        <button type="button" class="hud-btn primary" id="btn-reset-camera">
+          RESET CAMERA
+        </button>
+        <button type="button" class="hud-btn" id="btn-track-sat">
+          LOCK: EARTH
+        </button>
+        <button type="button" class="hud-btn" id="btn-pause-sim">
+          PAUSE [SPC]
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

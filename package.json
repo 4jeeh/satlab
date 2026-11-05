@@ -1,0 +1,27 @@
+{
+  "name": "satlab",
+  "version": "2.0.0",
+  "description": "High-precision 3D WebGL Orbital Mechanics & Aerospace Telemetry Instrumentation (Evolution of OpenGL/GLUT C++ Satellite Simulation)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "keywords": [
+    "webgl",
+    "threejs",
+    "orbital-mechanics",
+    "satellite-simulation",
+    "aerospace-telemetry",
+    "opengl-heritage"
+  ],
+  "author": "4jeeh",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
