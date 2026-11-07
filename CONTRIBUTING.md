@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **`satlab`** — the 3D WebGL2 Or
 
 ---
 
-## 1.0 Design & Engineering Standards (Strict Anti-AI-Slop Policy)
+## 1.0 Design & Engineering Standards (Aerospace Precision Standards)
 
 All contributions must strictly adhere to our aerospace instrumentation aesthetic (inspired by **NASA JPL** and **SpaceX Mission Control**):
 

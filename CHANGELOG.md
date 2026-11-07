@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Glowing $135^\circ$ orbital trajectory trail, degree tick markers, Ascending/Descending Line of Nodes, and live Nadir surface tether ([`src/scene/createOrbitSystem.js`](./src/scene/createOrbitSystem.js)).
   - Dual visualization pipeline: **Default PBR Mode** and **Tactical Wireframe Mode** (NORAD / NASA JPL vector aesthetic).
   - 360° damped `OrbitControls` with camera reset and `EARTH` / `SAT-01` target lock.
-- **Aerospace Telemetry HUD (Anti-AI-Slop Instrumentation):**
+- **Aerospace Telemetry HUD (Precision Aerospace Instrumentation):**
   - Precision corner telemetry panels with `Space Mono` / `JetBrains Mono` tabular numerals (`tabular-nums`) in Deep Void (`#050508`), Stark White (`#F8FAFC`), Hairline Borders (`#1A1F2C`), Phosphor Green (`#10B981`), and Amber (`#F59E0B`).
   - Real-time Keplerian astrodynamics solver ([`src/physics/orbitalMechanics.js`](./src/physics/orbitalMechanics.js)) computing `Altitude`, `Orbital Velocity`, `Inclination`, `Orbital Period`, `True Anomaly`, `J2000 ECI Position`, and `Sub-Satellite Lat/Lon`.
   - Real-time 60 Hz frame pacing oscilloscope and 2D Mercator ground-track radar canvas.

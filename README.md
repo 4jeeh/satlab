@@ -99,7 +99,7 @@ satlab/
 ├── vite.config.js                    # Relative base path config for GitHub Pages
 ├── LICENSE                           # MIT Open Source License
 ├── CHANGELOG.md                      # Revision history (v1.0 C++ GLUT -> v2.0 WebGL2)
-├── CONTRIBUTING.md                   # Engineering & Anti-AI-Slop design guidelines
+├── CONTRIBUTING.md                   # Engineering & design guidelines
 ├── SECURITY.md                       # Security policy & vulnerability reporting
 ├── CODE_OF_CONDUCT.md                # Contributor Covenant Code of Conduct
 ├── legacy/
@@ -109,7 +109,7 @@ satlab/
 └── src/
     ├── main.js                       # 60 FPS WebGL2 render loop, OrbitControls & HUD sync
     ├── styles/
-    │   └── telemetry.css             # Strict Anti-AI-Slop mission control stylesheet
+    │   └── telemetry.css             # Mission control telemetry stylesheet
     ├── physics/
     │   └── orbitalMechanics.js       # Keplerian solver, ECI vectors & geodetic Lat/Lon
     └── scene/

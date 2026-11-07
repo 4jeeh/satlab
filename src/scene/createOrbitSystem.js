@@ -72,7 +72,7 @@ export function createOrbitSystem() {
   const glowingTrail = new THREE.Line(trailGeo, trailMat);
   orbitalPlaneGroup.add(glowingTrail);
 
-  // Secondary wider halo tube / ribbon along the active trail for rich WebGL glow without AI-slop blur
+  // Secondary wider halo tube / ribbon along the active trail for rich WebGL procedural glow
   const haloPositions = new Float32Array(TRAIL_POINTS * 3);
   const haloColors = new Float32Array(TRAIL_POINTS * 3);
   const haloGeo = new THREE.BufferGeometry();
