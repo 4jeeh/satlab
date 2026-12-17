@@ -1,58 +1,67 @@
-# `SATLAB` // 3D WebGL Orbital Mechanics & Aerospace Telemetry System
+<div align="center">
 
-[![System Revision](https://img.shields.io/badge/SYS--REV-2.0.0--WEBGL2-10B981?style=flat-square&labelColor=050508)](https://github.com/4jeeh/satlab)
-[![Heritage Kernel](https://img.shields.io/badge/HERITAGE-OPENGL%2FGLUT%20C%2B%2B-F59E0B?style=flat-square&labelColor=050508)](./legacy/opengl-cpp/main.cpp)
-[![Live Mission Control](https://img.shields.io/badge/DEPLOYMENT-GITHUB%20PAGES-F8FAFC?style=flat-square&labelColor=050508)](https://4jeeh.github.io/satlab/)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-10B981?style=flat-square&labelColor=050508)](./LICENSE)
+<h1>satlab</h1>
 
-> **TECHNICAL DATASHEET // DOCUMENT ID: JPL-SATLAB-2026-REV2**  
-> **Live Telemetry Terminal (GitHub Pages):** [https://4jeeh.github.io/satlab/](https://4jeeh.github.io/satlab/)  
-> **Source Repository:** [https://github.com/4jeeh/satlab](https://github.com/4jeeh/satlab)
+<p>
+  Real-time 3D WebGL2 orbital mechanics visualizer and telemetry HUD built with Three.js and Vite, preserving the original C++ OpenGL/GLUT simulation alongside its web rewrite.
+</p>
 
----
+<p>
+  <a href="package.json"><img src="https://img.shields.io/badge/Version-2.0.0-050508?style=flat-square" alt="Version 2.0.0" /></a>
+  <a href="https://4jeeh.github.io/satlab/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-10B981?style=flat-square&logo=github&logoColor=white" alt="Live Demo on GitHub Pages" /></a>
+  <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.170-049EF4?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js 0.170" /></a>
+  <a href="legacy/opengl-cpp/main.cpp"><img src="https://img.shields.io/badge/Legacy-OpenGL_C%2B%2B-F59E0B?style=flat-square&logo=cplusplus&logoColor=white" alt="Legacy OpenGL C++" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-15803D?style=flat-square" alt="License MIT" /></a>
+</p>
 
-## 1.0 SYSTEM OVERVIEW
+<p>
+  <a href="#features">Features</a> &middot;
+  <a href="#architecture">Architecture</a> &middot;
+  <a href="#orbital-mechanics-and-heritage-mapping">Orbital Mechanics</a> &middot;
+  <a href="#controls">Controls</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#project-structure">Project Structure</a> &middot;
+  <a href="#documentation">Documentation</a> &middot;
+  <a href="#license">License</a>
+</p>
 
-**`satlab`** is a real-time 3D WebGL2 orbital mechanics visualizer and aerospace telemetry instrument built with **Three.js** and **Vite**. It represents the direct architectural evolution of the original fixed-function C++ OpenGL/GLUT satellite simulation ([`legacy/opengl-cpp/main.cpp`](./legacy/opengl-cpp/main.cpp)) into a modern, interactive Earth-Centered Inertial (`J2000 ECI`) mission control interface.
+</div>
 
-### 1.1 Design Philosophy (Strict Aerospace Instrumentation)
+`satlab` is an interactive Earth-Centered Inertial (`J2000 ECI`) satellite simulator running in the browser at 60 FPS with Three.js and WebGL2. A live deployment is hosted on GitHub Pages at [4jeeh.github.io/satlab](https://4jeeh.github.io/satlab/), and the original fixed-function C++ OpenGL/GLUT source code is preserved in [`legacy/opengl-cpp/main.cpp`](legacy/opengl-cpp/main.cpp).
 
-Designed in accordance with **NASA JPL** and **SpaceX Flight Software** human-factors standards:
-- **Zero Decorative Noise:** No synthetic gradients, no heavy glassmorphism blur, and no marketing filler.
-- **High-Contrast Instrument Palette:**
-  - `Deep Void (#050508)` — Deep-space viewport background and oscilloscope substrate
-  - `Stark White (#F8FAFC)` — Primary tabular numeric readouts
-  - `Hairline Border (#1A1F2C)` — 1px structural cell dividers and reticle framing
-  - `Phosphor Green (#10B981)` — Nominal telemetry lock, velocity vectors, and active orbital plasma trail
-  - `Tactical Amber (#F59E0B)` — Inclination plane geometry, ascending/descending nodes, and wireframe mode accents
-- **Tabular Monospace Typography:** Uses `Space Mono` / `JetBrains Mono` with `font-variant-numeric: tabular-nums` to guarantee zero horizontal jitter at 60 Hz refresh rates.
+## Features
 
----
+- Multi-component `SATLAB-01` spacecraft model (`src/scene/createSatellite.js`) featuring a gold MLI bus, articulated solar arrays, parabolic antenna dish, ion thruster nozzle, and navigation beacon.
+- Procedural Earth scene (`src/scene/createPlanet.js`) combining continental albedo/roughness maps, a custom GLSL Fresnel atmospheric limb shader, a 15-degree coordinate graticule, and an equatorial reference ring.
+- Dynamic orbit visualization (`src/scene/createOrbitSystem.js`) with a tilted ECI trajectory ring, 135-degree additive trail, degree tick markers, Line of Nodes, and nadir surface tether.
+- Dual rendering modes toggling between Physically Based Rendering (`DEFAULT PBR`) and monochrome vector wireframe (`TACTICAL WIREFRAME`).
+- Telemetry HUD in `#050508` / `#F8FAFC` / `#10B981` / `#F59E0B` with `Space Mono` and `JetBrains Mono` (`tabular-nums`) displaying altitude, orbital velocity, inclination, period, ECI state vectors, sub-satellite latitude/longitude, a 60 Hz frame pacing oscilloscope, and a 2D Mercator ground-track canvas.
 
-## 2.0 SYSTEM ARCHITECTURE
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Legacy["Legacy Kernel (C++ / GLUT)"]
-    CPP["legacy/opengl-cpp/main.cpp\nglRotatef + glTranslatef\nglutSolidSphere (60 FPS Timer)"]
+  subgraph Legacy["Legacy C++ Kernel"]
+    CPP["legacy/opengl-cpp/main.cpp\nglRotatef + glTranslatef\nglutSolidSphere (60 FPS timer)"]
   end
 
-  subgraph Core["SATLAB WebGL2 Core Engine"]
-    PHY["Keplerian Astrodynamics\nsrc/physics/orbitalMechanics.js\nv = sqrt(μ/r), T = 2π·sqrt(r³/μ)"]
-    SCN["Three.js Scene Graph\nsrc/main.js"]
-    PLN["Earth / Terra System\nsrc/scene/createPlanet.js\nProcedural Albedo + Graticule + Fresnel"]
-    SAT["SATLAB-01 Spacecraft\nsrc/scene/createSatellite.js\nMLI Bus + Articulated Solar Arrays"]
-    ORB["Orbit & Nadir Vector System\nsrc/scene/createOrbitSystem.js\nGlowing Trail + Line of Nodes"]
+  subgraph Core["WebGL2 Core Engine"]
+    PHY["Keplerian Astrodynamics\nsrc/physics/orbitalMechanics.js"]
+    SCN["Render Loop & Camera\nsrc/main.js"]
+    PLN["Earth System\nsrc/scene/createPlanet.js"]
+    SAT["SATLAB-01 Model\nsrc/scene/createSatellite.js"]
+    ORB["Orbit & Nadir System\nsrc/scene/createOrbitSystem.js"]
   end
 
-  subgraph HUD["Mission Control Telemetry HUD"]
-    TL["Top-Left Grid\nAltitude / Velocity / Inclination / Period"]
-    TR["Top-Right Diagnostics\nECI Vectors / Lat-Lon / 60Hz Oscilloscope"]
-    BL["Bottom-Left Radar\nMercator Ground-Track + GLUT Matrix Bridge"]
-    BR["Bottom-Right Command\nPBR vs Wireframe / Speed / Inclination / Camera"]
+  subgraph HUD["Telemetry HUD"]
+    TL["Top-Left: Altitude, Velocity, Inclination, Period"]
+    TR["Top-Right: ECI Vectors, Lat/Lon, 60 Hz Oscilloscope"]
+    BL["Bottom-Left: Mercator Ground-Track & Matrix Readout"]
+    BR["Bottom-Right: Render Mode, Speed, Inclination, Radius"]
   end
 
-  CPP -. "Architectural Evolution" .-> PHY
+  CPP -. "Rewritten in WebGL2" .-> PHY
   PHY --> SCN
   SCN --> PLN
   SCN --> SAT
@@ -64,23 +73,21 @@ flowchart LR
   BR --> SCN
 ```
 
----
+## Orbital Mechanics and Heritage Mapping
 
-## 3.0 ASTRODYNAMICS & HERITAGE SPECIFICATION
+### Legacy C++ GLUT to WebGL2 Mapping
 
-### 3.1 Heritage Parameter Mapping (`C++ GLUT` $\rightarrow$ `WebGL2 ECI`)
-
-| Parameter | Legacy OpenGL C++ ([`main.cpp`](./legacy/opengl-cpp/main.cpp)) | `satlab` WebGL2 Implementation | Physical Equivalent |
+| Element | Legacy OpenGL C++ (`legacy/opengl-cpp/main.cpp`) | `satlab` WebGL2 (`src/`) | Physical Reference |
 | :--- | :--- | :--- | :--- |
-| **Central Body** | `glutSolidSphere(0.5f, 20, 20)` | Procedural PBR Sphere + Fresnel Limb + $15^\circ$ Graticule | $R_\oplus = 6,371.0\text{ km}$ |
-| **Spacecraft** | `glutSolidSphere(0.1f, 20, 20)` | Multi-body `SATLAB-01` with MLI foil, solar arrays, dish & thruster | Nadir-locked 3-axis stabilized bus |
-| **Orbit Trajectory** | `GL_LINE_LOOP` (360 vertices) | Tilted ECI Orbital Ring + $135^\circ$ Additive Glowing Trail + Nadir Beam | $a = 1.35\,R_\oplus \text{ to } 3.20\,R_\oplus$ |
-| **Transform Pipeline** | `glRotatef(angle, 0, 0, 1)` $\cdot$ `glTranslatef(2.0f, 0, 0)` | 3D ECI Quaternion Basis $[\hat{\mathbf{r}}, \hat{\mathbf{n}}, \hat{\mathbf{v}}]$ with variable inclination $i$ | Real-time state vector $\mathbf{r}_{\text{ECI}}, \mathbf{v}_{\text{ECI}}$ |
-| **Camera System** | Fixed `gluLookAt(0, 0, 5, ...)` | 360° damped `OrbitControls` + Earth/Satellite target lock | Interactive spherical gimbal |
+| Central Body | `glutSolidSphere(0.5f, 20, 20)` | Procedural PBR sphere, Fresnel shader, 15-degree graticule | $R_\oplus = 6,371.0\text{ km}$ |
+| Spacecraft | `glutSolidSphere(0.1f, 20, 20)` | Multi-body `SATLAB-01` (MLI bus, solar wings, dish, thruster) | Nadir-locked 3-axis bus |
+| Orbit Path | `GL_LINE_LOOP` (360 vertices) | Tilted ECI ring, 135-degree glowing trail, nadir beam | $a = 1.35\,R_\oplus \text{ to } 3.20\,R_\oplus$ |
+| Transforms | `glRotatef(angle, 0, 0, 1)` + `glTranslatef(2.0f, 0, 0)` | 3D ECI quaternion basis $[\hat{\mathbf{r}}, \hat{\mathbf{n}}, \hat{\mathbf{v}}]$ with variable inclination $i$ | State vectors $\mathbf{r}_{\text{ECI}}, \mathbf{v}_{\text{ECI}}$ |
+| Camera | Fixed `gluLookAt(0, 0, 5, ...)` | 360-degree damped `OrbitControls` with Earth / Satellite target lock | Interactive spherical gimbal |
 
-### 3.2 Governing Keplerian Equations
+### Governing Keplerian Equations
 
-Given semi-major axis $r = \text{orbitRadiusRe} \cdot R_\oplus$ and Earth standard gravitational parameter $\mu = 398,600.4418\text{ km}^3/\text{s}^2$:
+Given semi-major axis $r = \text{orbitRadiusRe} \cdot R_\oplus$ and Earth's standard gravitational parameter $\mu = 398,600.4418\text{ km}^3/\text{s}^2$:
 
 $$v_{\text{orb}} = \sqrt{\frac{\mu}{r}}, \qquad T_{\text{orb}} = 2\pi \sqrt{\frac{r^3}{\mu}}$$
 
@@ -88,66 +95,86 @@ In the Three.js right-handed inertial frame ($+Y$ North Pole, $XZ$ Equatorial Pl
 
 $$\mathbf{r}_{\text{ECI}}(\nu, i) = \begin{bmatrix} r \cos\nu \\ r \sin\nu \sin i \\ -r \sin\nu \cos i \end{bmatrix}$$
 
----
+## Controls
 
-## 4.0 SUBSYSTEM DIRECTORY STRUCTURE
+| Input / Control | Behavior |
+| :--- | :--- |
+| Left Mouse Drag | Rotate orbital camera 360 degrees around the active target (`EARTH` or `SAT-01`) |
+| Right Mouse Drag | Pan camera laterally |
+| Scroll Wheel | Zoom between `1.45 R⊕` and `16.0 R⊕` |
+| `DEFAULT PBR` / `TACTICAL WIREFRAME` | Switch between PBR shading and vector wireframe view |
+| `ORBIT SPEED (ω)` | Adjust propagation speed multiplier (`0.00x` to `5.00x`) |
+| `INCLINATION ANGLE (i)` | Tilt orbital plane live from `-90.0°` (retrograde) to `+90.0°` (polar) |
+| `ORBITAL RADIUS (r)` | Adjust semi-major axis (`1.35 R⊕` LEO to `3.20 R⊕` MEO) with live velocity and period updates |
+| `Spacebar` | Pause or resume orbital propagation |
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| 3D Rendering | Three.js `0.170.0` (WebGL2, custom GLSL Fresnel shader, `OrbitControls`) |
+| Build & Deployment | Vite `6.0.0`, GitHub Actions GitHub Pages workflow (`.github/workflows/deploy.yml`) |
+| Styling & Typography | Custom CSS (`src/styles/telemetry.css`), `Space Mono` / `JetBrains Mono` |
+| Legacy Reference | C++ OpenGL / FreeGLUT (`legacy/opengl-cpp/main.cpp`) |
+
+## Quickstart
+
+```bash
+# 1. Clone and install dependencies
+git clone https://github.com/4jeeh/satlab.git
+cd satlab
+npm install
+
+# 2. Start the local dev server (http://localhost:5173)
+npm run dev
+
+# 3. Build and preview the production bundle
+npm run build
+npm run preview
+```
+
+For compilation instructions for the original C++ OpenGL/GLUT binary, see [`legacy/opengl-cpp/README.md`](legacy/opengl-cpp/README.md).
+
+## Project Structure
 
 ```text
 satlab/
-├── index.html                        # Aerospace HUD layout & corner telemetry DOM
-├── package.json                      # Vite + Three.js dependencies & build scripts
-├── vite.config.js                    # Relative base path config for GitHub Pages
-├── LICENSE                           # MIT Open Source License
-├── CHANGELOG.md                      # Revision history (v1.0 C++ GLUT -> v2.0 WebGL2)
-├── CONTRIBUTING.md                   # Engineering & design guidelines
-├── SECURITY.md                       # Security policy & vulnerability reporting
-├── CODE_OF_CONDUCT.md                # Contributor Covenant Code of Conduct
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                # Automated GitHub Pages build and deploy
 ├── legacy/
 │   └── opengl-cpp/
-│       ├── main.cpp                  # Preserved original C++ OpenGL/GLUT source code
-│       └── README.md                 # Legacy C++ GLUT compilation & freeglut.dll guide
-└── src/
-    ├── main.js                       # 60 FPS WebGL2 render loop, OrbitControls & HUD sync
-    ├── styles/
-    │   └── telemetry.css             # Mission control telemetry stylesheet
-    ├── physics/
-    │   └── orbitalMechanics.js       # Keplerian solver, ECI vectors & geodetic Lat/Lon
-    └── scene/
-        ├── createPlanet.js           # Procedural Earth textures, graticule & atmosphere
-        ├── createSatellite.js        # SATLAB-01 spacecraft bus & photovoltaic wings
-        └── createOrbitSystem.js      # Glowing orbit trail, degree ticks & nadir tether
+│       ├── main.cpp                  # Preserved original C++ OpenGL/GLUT simulation
+│       └── README.md                 # Legacy C++ build and freeglut setup notes
+├── src/
+│   ├── physics/
+│   │   └── orbitalMechanics.js       # Keplerian solver, ECI vectors, geodetic Lat/Lon
+│   ├── scene/
+│   │   ├── createPlanet.js           # Procedural Earth textures, graticule, atmosphere shader
+│   │   ├── createSatellite.js        # SATLAB-01 spacecraft bus and solar arrays
+│   │   └── createOrbitSystem.js      # Orbital trail, tick markers, nadir tether
+│   ├── styles/
+│   │   └── telemetry.css             # Telemetry HUD layout and typography
+│   └── main.js                       # 60 FPS WebGL2 render loop, camera, HUD sync
+├── index.html                        # Viewport and HUD markup
+├── package.json
+├── vite.config.js
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE                           # MIT License
+└── README.md
 ```
 
----
+## Documentation
 
-## 5.0 LOCAL OPERATION & VERIFICATION
+- [`CHANGELOG.md`](CHANGELOG.md): revision history from `v1.0.0` (C++ GLUT) to `v2.0.0` (WebGL2)
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): contribution workflow and coding conventions
+- [`SECURITY.md`](SECURITY.md): vulnerability reporting policy
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): community standards
+- [`legacy/opengl-cpp/README.md`](legacy/opengl-cpp/README.md): legacy C++ build guide
 
-```bash
-# 1. Install dependencies
-npm install
+## License
 
-# 2. Launch local telemetry server (http://localhost:5173)
-npm run dev
-
-# 3. Build production bundle for GitHub Pages
-npm run build
-```
-
-### Operator Controls
-- **LMB Drag:** 360° orbital camera rotation around active target (`EARTH` or `SAT-01`)
-- **RMB Drag:** Camera lateral pan
-- **Scroll Wheel:** Precision zoom (`1.45 R⊕` to `16.0 R⊕`)
-- **`DEFAULT PBR` / `TACTICAL WIREFRAME`:** Switch between Physically Based Rendering and NORAD/JPL vector wireframe mode
-- **`ORBIT SPEED (ω)`:** Adjust simulation propagation multiplier (`0.00×` to `5.00×`)
-- **`INCLINATION ANGLE (i)`:** Tilt orbital plane in real time (`-90.0°` retrograde to `+90.0°` polar)
-- **`ORBITAL RADIUS (r)`:** Adjust semi-major axis (`1.35 R⊕` LEO to `3.20 R⊕` MEO) with live Keplerian velocity & period recalculation
-- **`SPACEBAR`:** Hold / Resume orbital propagation
-
----
-
-## 6.0 LICENSE & GOVERNANCE
-
-- **License:** Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for full legal text.
-- **Changelog:** See [`CHANGELOG.md`](./CHANGELOG.md) for the architectural evolution from `v1.0.0` (`C++ GLUT`) to `v2.0.0` (`WebGL2`).
-- **Contributing & Security:** See [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`SECURITY.md`](./SECURITY.md), and [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
-
+Released under the [MIT License](LICENSE).
