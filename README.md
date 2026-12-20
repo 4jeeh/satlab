@@ -1,4 +1,35 @@
-# Satlab
+<div align="center">
+
+<img src="public/satlab.svg" width="64" alt="Logo Satlab" />
+
+<h1>Satlab</h1>
+
+<p>
+  Simulator orbit satelit 3D interaktif berbasis Three.js dan WebGL 2 dengan eksplorasi kamera sinematik dan panel instrumen ilmiah.
+</p>
+
+<p>
+  <a href="package.json"><img src="https://img.shields.io/badge/Versi-2.0.0-050508?style=flat-square" alt="Versi 2.0.0" /></a>
+  <a href="https://4jeeh.github.io/satlab/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-10B981?style=flat-square&logo=github&logoColor=white" alt="Live Demo di GitHub Pages" /></a>
+  <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.170-049EF4?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js 0.170" /></a>
+  <a href="#pemeriksaan"><img src="https://img.shields.io/badge/Tes-9_unit_%2B_smoke-16A34A?style=flat-square" alt="9 unit test dan smoke lulus" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-15803D?style=flat-square" alt="Lisensi MIT" /></a>
+</p>
+
+<p>
+  <a href="#menjalankan-aplikasi">Instalasi</a> &middot;
+  <a href="#eksperimen-pertama">Eksperimen</a> &middot;
+  <a href="#kontrol">Kontrol</a> &middot;
+  <a href="#pemeriksaan">Pemeriksaan</a> &middot;
+  <a href="#struktur">Struktur</a> &middot;
+  <a href="#github-pages-dan-lisensi">Lisensi</a>
+</p>
+
+</div>
+
+![Pratinjau desktop Satlab dengan Bumi 3D, lintasan orbit, dan panel instrumen](docs/preview-desktop.jpg)
+
+[Layar HP](docs/preview-mobile.jpg)
 
 Jelajahi orbit satelit lewat simulasi 3D interaktif. Ubah ketinggian dan inklinasi, ikuti Satlab-01 dengan kamera, lalu lihat perubahan kecepatan, periode dan jejaknya di Bumi.
 
@@ -31,7 +62,7 @@ Buka alamat lokal yang dicetak Vite. Untuk memeriksa versi produksi, jalankan `n
 | Beralih antara Bumi dan satelit | Pilih pusat kamera, tekan C atau klik label Satlab-01 |
 | Kembali ke kamera Bumi | Tombol bidik atau R |
 | Buka atau lipat instrumen | Judul panel Satlab-01 atau P |
-| Ubah orbit | Geser pengatur atau ketik ketinggian 200–36.000 km dan inklinasi 0–180° |
+| Ubah orbit | Geser pengatur atau ketik ketinggian 200-36.000 km dan inklinasi 0-180° |
 | Jeda atau lanjutkan | Tombol putar atau Spasi saat fokus pada kanvas |
 | Ulang waktu | Tombol panah melingkar. Pengaturan orbit dipertahankan |
 | Pilih pengali waktu | 1×, 10×, 60×, 300× atau 1000×. Pada ponsel gunakan pilihan di samping jam |
