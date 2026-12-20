@@ -1,12 +1,16 @@
 {
   "name": "satlab",
   "version": "2.0.0",
-  "description": "High-precision 3D WebGL Orbital Mechanics & Aerospace Telemetry Instrumentation (Evolution of OpenGL/GLUT C++ Satellite Simulation)",
+  "description": "Simulator orbit satelit edukatif berbasis Three.js dan WebGL2",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build",
-    "preview": "vite preview --port 4173"
+    "preview": "vite preview --port 4173",
+    "test": "node --test",
+    "lint": "eslint . --max-warnings 0",
+    "smoke": "node tools/smoke.mjs",
+    "measure": "node tools/measure.mjs"
   },
   "keywords": [
     "webgl",
@@ -19,9 +23,15 @@
   "author": "4jeeh",
   "license": "MIT",
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.1",
     "vite": "^6.0.0"
   }
 }

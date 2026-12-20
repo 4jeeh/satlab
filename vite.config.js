@@ -3,13 +3,13 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
-    sourcemap: false,
-    target: 'esnext'
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/three/build/')) return 'three';
+          if (id.includes('/three/examples/')) return 'addons';
+        },
+      },
+    },
   },
-  server: {
-    port: 5173,
-    strictPort: false
-  }
 });
