@@ -1,6 +1,6 @@
 # Verifikasi lokal Satlab
 
-Baseline diambil dari commit `e2b5a6e`. Branch kerja `revamp/orbital-explorer`. Semua pengujian berjalan di Windows dengan Node.js 26.12.0, npm 11.20.0, Chrome 159.0.8154.110 headless dan WebGL 2 melalui ANGLE Direct3D 11 pada AMD Radeon Graphics.
+Baseline diambil dari commit `e2b5a6e`. Semua pengujian berjalan di Windows dengan Node.js 26.12.0, npm 11.20.0, Chrome 159.0.8154.110 headless dan WebGL 2 melalui ANGLE Direct3D 11 pada AMD Radeon Graphics.
 
 ## Temuan dan keputusan
 
@@ -8,7 +8,7 @@ Pada 390 × 844, dua panel atas sebelumnya beririsan 194 piksel. Teks diagnosis,
 
 Tiga alternatif ditimbang. Mission Control cocok untuk mengamati banyak instrumen. Cinematic Orbital Explorer memberi ruang gerak pada kamera. Scientific Aerospace Workstation membantu membandingkan parameter. Pilihan 70% eksplorasi dan 30% analisis diwujudkan dengan satu panel yang dapat dilipat, kontrol waktu terpisah, serta data ECI, FPS dan vektor yang dapat ditampilkan sesuai kebutuhan.
 
-Kontrol memakai ikon SVG, label bahasa Indonesia dan satuan eksplisit. Hijau menandai pilihan dan orbit, kuning menandai vektor. Peta dan globe memakai sumber permukaan yang sama. Peralihan kamera mengikuti preferensi pengurangan gerak. Pemeriksa desain statis memberi dua saran. Inter dipertahankan untuk keterbacaan dan dibedakan dari JetBrains Mono untuk angka. Pemeriksa mengasumsikan semua judul berukuran 16 px pada HTML tanpa menerapkan CSS yang diimpor JavaScript. CSS desktop menetapkan teks dasar 14 px, nama satelit 19 px dan judul aplikasi 26 px.
+Kontrol memakai ikon SVG, label bahasa Indonesia dan satuan eksplisit. Hijau menandai pilihan dan orbit, kuning menandai vektor. Peta dan globe memakai sumber permukaan yang sama. Peralihan kamera mengikuti preferensi pengurangan gerak. Inter dipertahankan untuk keterbacaan dan dibedakan dari JetBrains Mono untuk angka. CSS desktop menetapkan teks dasar 14 px, nama satelit 19 px dan judul aplikasi 26 px.
 
 ## Pemeriksaan yang dijalankan
 
@@ -43,4 +43,4 @@ JavaScript produksi awal 517,94 kB (gzip 132,14 kB). Versi baru 524,53 kB dalam 
 
 ## Reproduksi
 
-Jalankan petunjuk di [README](../README.md). Untuk perbandingan, bangun commit awal di direktori terpisah dan arahkan `npm.cmd run measure -- <direktori-dist-lama>` ke hasilnya, lalu jalankan `npm.cmd run measure` di branch ini. Ulangi tiga kali tanpa menjalankan dua benchmark bersamaan. Pengukuran memakai timestamp browser yang sama di kedua versi. Status Pages diperiksa secara lokal. Tidak ada push atau publikasi pada saat verifikasi.
+Jalankan petunjuk di [README](../README.md). Untuk perbandingan, bangun commit awal di direktori terpisah dan arahkan `npm.cmd run measure -- <direktori-dist-lama>` ke hasilnya, lalu jalankan `npm.cmd run measure` di repositori ini. Ulangi tiga kali tanpa menjalankan dua benchmark bersamaan. Pengukuran memakai timestamp browser yang sama di kedua versi.
